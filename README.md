@@ -1,6 +1,6 @@
 # GunSpec MCP Server
 
-The hosted [Model Context Protocol](https://modelcontextprotocol.io) server for the [GunSpec firearms API](https://gunspec.io). It gives Claude, Cursor, VS Code, Codex and other MCP clients 44 read-only tools for firearm specifications, manufacturers, calibers, ammunition and attachment compatibility, including what fits a given firearm, computed from its mounting interfaces.
+The hosted [Model Context Protocol](https://modelcontextprotocol.io) server for the [GunSpec firearms API](https://gunspec.io). It gives Claude, Cursor, VS Code, Codex and other MCP clients 46 read-only tools for firearm specifications, manufacturers, calibers, ammunition and attachment compatibility, including what fits a given firearm, computed from its mounting interfaces.
 
 Nothing to install and nothing to run. Point your client at the server and sign in.
 
@@ -54,10 +54,10 @@ Every tool call is an API request made with your key. It counts against your pla
 
 | Plan | Requests per day | MCP calls per day | Tools callable |
 | --- | ---: | ---: | ---: |
-| Explorer | 50 | 20 | 24 of 44 |
-| Builder | 5,000 | 500 | 38 of 44 |
-| Studio | 10,000 | 2,500 | 44 of 44 |
-| Enterprise | 50,000 | 10,000 | 44 of 44 |
+| Explorer | 50 | 20 | 25 of 46 |
+| Builder | 5,000 | 500 | 40 of 46 |
+| Studio | 10,000 | 2,500 | 46 of 46 |
+| Enterprise | 50,000 | 10,000 | 46 of 46 |
 
 A tool your plan does not cover answers with an error naming the plan it needs. Details: [limits](https://docs.gunspec.io/en/mcp/limits), [errors](https://docs.gunspec.io/en/mcp/errors).
 
@@ -72,8 +72,9 @@ Each tool makes one API request. Full arguments and a verified example call for 
 | `gunspec_attachment_offers` | Lists sellers currently offering an attachment, with price, stock and an outbound link. | `GET /v1/attachments/{id}/offers` | Explorer |
 | `gunspec_caliber_firearms` | Returns every firearm chambered for a cartridge, with pagination. | `GET /v1/calibers/{id}/firearms` | Explorer |
 | `gunspec_code_sample` | Returns the code sample the GunSpec API reference prints for an endpoint in one language, exactly as printed, with when it was last checked against production. | `GET /v1/docs/samples` | Explorer |
-| `gunspec_firearm_media` | Returns every image, silhouette, render, schematic and 3D model URL for a firearm, with credits and sizes. | `GET /v1/firearms/{id}/media` | Explorer |
+| `gunspec_firearm_media` | Returns every image, silhouette, render, schematic and 3D model URL for a firearm, with credits, sizes and `rights`. | `GET /v1/firearms/{id}/media` | Explorer |
 | `gunspec_firearm_offers` | Lists sellers currently offering a firearm, with the price in integer minor units plus currency, a stock flag and an outbound link. | `GET /v1/firearms/{id}/offers` | Explorer |
+| `gunspec_firearm_post_text` | Returns a short, factual paragraph about one firearm for a social post: name, maker, year, cartridge, action, capacity, weight and length, as far as the record holds them, plus up to five hashtags. | `GET /v1/firearms/{id}/summary` | Explorer |
 | `gunspec_firearm_variants` | Returns the variants and derivatives of a firearm, for example the Gen 3, Gen 4, Gen 5, MOS and compact forms of a Glock 19. | `GET /v1/firearms/{id}/variants` | Explorer |
 | `gunspec_get_attachment` | Returns the full record for one attachment: its requirements (any-of within a group, all-of across groups), what it provides once fitted, caliber ratings, weight, length and sources. | `GET /v1/attachments/{id}` | Explorer |
 | `gunspec_get_caliber` | Returns the full record for one cartridge: SAAMI/CIP dimensions, case shape, projectile, origin, parent cartridge and provenance. | `GET /v1/calibers/{id}` | Explorer |
@@ -115,6 +116,7 @@ A workflow does the work of several tools in one call and returns one answer. Ea
 | --- | --- | ---: | --- |
 | `gunspec_cartridge_profile` | Returns a complete profile of one cartridge in a single call: its dimensions and pressure, its parent cartridge and the cartridges derived from it, its common loads, and the number of catalog firearms chambered for it. | 5 | Explorer; Builder for the full answer |
 | `gunspec_compare_by_name` | Compares two to five firearms, named as the user wrote them ("G19", "P320 Compact"), in a single call. | 6 | Builder |
+| `gunspec_firearm_image` | Returns one picture of a firearm as base64 bytes, ready to attach to a post or upload elsewhere. | 3 | Builder |
 | `gunspec_identify_firearm` | Converts an informally written firearm name ("G19 gen 5", "M4A1") into one specification card in a single call. | 4 | Builder |
 | `gunspec_load_compare` | Compares the ammunition loads for one cartridge fired from the same barrel, in a single call. | 9 | Builder |
 | `gunspec_what_fits` | Returns the optics, muzzle devices, stocks, grips and magazines that attach to a firearm, computed from its mounting interfaces, in a single call. | 2 | Studio |
